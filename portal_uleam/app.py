@@ -200,3 +200,124 @@ def propios(campos, vinculada):
     if not vinculada:
         return campos
     return [c for c in campos if c["nombre"] not in ("correoUsuario", CLAVE)]
+
+# -------------------------------------------------------------------- CRUD
+@app.get("/api/<tabla>")
+def listar(tabla):
+    validar(tabla)
+    e, campos = campos_formulario(tabla)
+    sel, nombres = [], []
+    for c in e["cols"]:
+        n, t = c["nombre"], c["tipo"]
+        if n == CLAVE:
+            continue
+        ref = f"t.[{n}]"
+        if t == "date":
+            sel.append(f"CONVERT(varchar(10), {ref}, 23) AS [{n}]")
+        elif t == "time":
+            sel.append(f"CONVERT(varchar(5), {ref}, 108) AS [{n}]")
+        elif t.startswith("datetime") or t == "smalldatetime":
+            sel.append(f"CONVERT(varchar(16), {ref}, 120) AS [{n}]")
+        else:
+            sel.append(f"{ref} AS [{n}]")
+        nombres.append(n)
+
+    union = ""
+    if e["vinculada"]:
+        union = "LEFT JOIN dbo.Usuario u ON u.id = t.id"
+        if not e["tiene_correo"]:
+            sel.append("u.correoInstitucional AS [correoUsuario]")
+            nombres.append("correoUsuario")
+
+    filas = db.consultar(f"SELECT {', '.join(sel)} FROM dbo.[{tabla}] t {union} ORDER BY t.id")
+    refs = {k: v for k, v in e["fks"].items() if k != "id"}
+    return jsonify(campos=campos, columnas=nombres, refs=refs, filas=filas)
+
+
+@app.get("/api/<tabla>/opciones")
+def opciones(tabla):
+    """Lista id + texto para llenar los desplegables de claves foráneas."""
+    validar(tabla)
+    nombres = {c["nombre"] for c in estructura(tabla)["cols"]}
+    partes = [n for n in ("codigo", "nombre", "apellido") if n in nombres]
+    if not partes and "correoInstitucional" in nombres:
+        partes = ["correoInstitucional"]
+    sel = "id" + "".join(f", [{p}]" for p in partes)
+    resultado = []
+    for f in db.consultar(f"SELECT {sel} FROM dbo.[{tabla}] ORDER BY id"):
+        texto = " ".join(str(f[p]) for p in partes if p != "codigo" and f[p] is not None)
+        if "codigo" in partes and f["codigo"] is not None:
+            texto = f"{f['codigo']} - {texto}" if texto else str(f["codigo"])
+        resultado.append({"id": f["id"], "texto": texto or f"#{f['id']}"})
+    return jsonify(resultado)
+
+
+@app.post("/api/<tabla>")
+def crear(tabla):
+    validar(tabla)
+    e, campos = campos_formulario(tabla)
+    v = leer(campos, request.get_json(silent=True) or {}, True)
+    reales = propios(campos, e["vinculada"])
+
+    with db.transaccion() as cur:
+        nuevo_id = None
+        if e["vinculada"]:
+            correo = v.get("correoInstitucional") or v.get("correoUsuario")
+            cur.execute("SELECT ISNULL(MAX(id), 0) + 1 FROM dbo.Usuario WITH (UPDLOCK, HOLDLOCK)")
+            nuevo_id = cur.fetchone()[0]
+            cur.execute(f"INSERT INTO dbo.Usuario (id, correoInstitucional, [{CLAVE}]) VALUES (?, ?, ?)",
+                        nuevo_id, correo, v[CLAVE])
+        elif not any(c["ident"] for c in e["cols"]):
+            cur.execute(f"SELECT ISNULL(MAX(id), 0) + 1 FROM dbo.[{tabla}] WITH (UPDLOCK, HOLDLOCK)")
+            nuevo_id = cur.fetchone()[0]
+
+        cols, vals = [], []
+        if nuevo_id is not None:
+            cols.append("[id]")
+            vals.append(nuevo_id)
+        for c in reales:
+            x = v.get(c["nombre"])
+            if x is None and c["default"]:
+                continue          # deja que SQL Server use el valor predeterminado
+            cols.append(f"[{c['nombre']}]")
+            vals.append(x)
+        cur.execute(f"INSERT INTO dbo.[{tabla}] ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", vals)
+    return jsonify(ok=True)
+
+
+@app.put("/api/<tabla>/<int:id>")
+def editar(tabla, id):
+    validar(tabla)
+    e, campos = campos_formulario(tabla)
+    v = leer(campos, request.get_json(silent=True) or {}, False)
+    reales = propios(campos, e["vinculada"])
+
+    with db.transaccion() as cur:
+        sets, params = [], []
+        for c in reales:
+            x = v.get(c["nombre"])
+            if x is None and (c["tipo"] == "password" or not c["nulo"]):
+                continue          # contraseña en blanco o dato sin valor: se conserva el actual
+            sets.append(f"[{c['nombre']}] = ?")
+            params.append(x)
+        if sets:
+            cur.execute(f"UPDATE dbo.[{tabla}] SET {', '.join(sets)} WHERE id = ?", params + [id])
+
+        if e["vinculada"]:
+            correo = v.get("correoInstitucional") or v.get("correoUsuario")
+            if v.get(CLAVE):
+                cur.execute(f"UPDATE dbo.Usuario SET correoInstitucional = ?, [{CLAVE}] = ? WHERE id = ?",
+                            correo, v[CLAVE], id)
+            else:
+                cur.execute("UPDATE dbo.Usuario SET correoInstitucional = ? WHERE id = ?", correo, id)
+    return jsonify(ok=True)
+
+
+@app.delete("/api/<tabla>/<int:id>")
+def eliminar(tabla, id):
+    validar(tabla)
+    with db.transaccion() as cur:
+        cur.execute(f"DELETE FROM dbo.[{tabla}] WHERE id = ?", id)
+        if tabla in VINCULADAS:
+            cur.execute("DELETE FROM dbo.Usuario WHERE id = ?", id)
+    return jsonify(ok=True)
