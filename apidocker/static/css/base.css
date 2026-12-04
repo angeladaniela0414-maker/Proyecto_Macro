@@ -1,4 +1,3 @@
-/* Variables, reset y temas. Tema claro: estudiante y docente. Tema oscuro: gestión académica. */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --fondo:#F2F2F2; 
