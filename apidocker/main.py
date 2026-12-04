@@ -26,3 +26,36 @@ app.add_middleware(
 )
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+sys.path.insert(0, str(BASE_DIR.parent))
+from nucleo.infraestructura.arranque import crear_fachada  
+from nucleo.infraestructura.configuracion import Configuracion  
+from nucleo.presentacion.api_horarios import crear_router  
+
+app.include_router(crear_router(crear_fachada(), Configuracion().periodo))
+
+class DatosLogin(BaseModel):
+    correo: str
+    contrasena: str
+
+PAGINAS = {
+    "estudiante-inicio": ("estudiante-inicio.html", "Estudiante"),
+    "estudiante-horario": ("estudiante-horario.html", "Estudiante"),
+    "estudiante-consulta": ("estudiante-consulta.html", "Estudiante"),
+    "estudiante-salones": ("estudiante-salones.html", "Estudiante"),
+    "docente-inicio": ("docente-inicio.html", "Docente"),
+    "docente-horario": ("docente-horario.html", "Docente"),
+    "docente-consulta": ("docente-consulta.html", "Docente"),
+    "docente-salones": ("docente-salones.html", "Docente"),
+    "gestion-inicio": ("gestion-inicio.html", "Gestion Academica"),
+    "gestion-generar": ("gestion-generar.html", "Gestion Academica"),
+    "gestion-consulta": ("gestion-consulta.html", "Gestion Academica"),
+    "gestion-docentes": ("gestion-docentes.html", "Gestion Academica"),
+    "gestion-estudiantes": ("gestion-estudiantes.html", "Gestion Academica"),
+    "gestion-salones": ("gestion-salones.html", "Gestion Academica"),
+}
+PAGINA_INICIAL = {
+    "Estudiante": "/estudiante-inicio",
+    "Docente": "/docente-inicio",
+    "Gestion Academica": "/gestion-inicio",
+}
