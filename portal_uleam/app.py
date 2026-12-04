@@ -321,3 +321,25 @@ def eliminar(tabla, id):
         if tabla in VINCULADAS:
             cur.execute("DELETE FROM dbo.Usuario WHERE id = ?", id)
     return jsonify(ok=True)
+
+# ----------------------------------------------------------------- errores
+@app.errorhandler(Exception)
+def manejar_error(e):
+    if isinstance(e, HTTPException):
+        return e
+    texto = str(e)
+    if isinstance(e, ValueError):
+        mensaje = texto
+    elif "(547)" in texto:
+        mensaje = ("La base de datos no lo permite: el registro está relacionado con otros datos "
+                   "o incumple una regla (por ejemplo, la hora de fin debe ser mayor que la de inicio).")
+    elif "(2627)" in texto or "(2601)" in texto:
+        mensaje = "Ya existe un registro con ese mismo valor único (cédula, correo, código, nombre...)."
+    else:
+        app.logger.exception(e)
+        mensaje = "Error en la base de datos: " + texto[:300]
+    return jsonify(error=mensaje), 400
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=PUERTO, debug=True)
