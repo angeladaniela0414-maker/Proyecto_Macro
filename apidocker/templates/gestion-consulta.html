@@ -50,7 +50,6 @@
       </div>
       <div class="filtros">
   <label>Período<select data-filtro="periodo" data-llenar="periodos"></select></label>
-  <label>Carrera<select data-filtro="carrera" data-llenar="carreras"></select></label>
   <label>Nivel<select data-filtro="nivel" data-llenar="niveles"></select></label>
   <label>Paralelo<select data-filtro="paralelo" data-llenar="paralelos"></select></label>
   <label>Asignatura<select data-filtro="asignatura" data-llenar="asignaturas"></select></label>
@@ -63,12 +62,14 @@
         <div id="matriz"></div>
       </div>
       <div class="tarjeta no-imprimir">
-        <h3 class="tarjeta-titulo"><span><i class="fa-solid fa-triangle-exclamation"></i> Conflictos en el período (<span id="totalConflictos">0</span>)</span></h3>
+        <h3 class="tarjeta-titulo"><span><i class="fa-solid fa-triangle-exclamation"></i> Alertas del período (<span id="totalConflictos">0</span>)</span></h3>
         <div id="listaConflictos"></div>
       </div>
     </main>
   </div>
 </div>
   <script src="/static/js/sesion.js" defer></script>
+  <script src="/static/js/portal.js" defer></script>
+  <script src="/static/js/consulta.js" defer></script>
 </body>
 </html>

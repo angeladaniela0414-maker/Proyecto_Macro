@@ -44,23 +44,28 @@
     </header>
     <main class="contenido">
       <div id="mensajes"></div>
-      <div class="cabecera"><div><h1>Estudiantes</h1><p>Consulta por carrera, nivel y paralelo</p></div></div>
+      <div class="cabecera"><div><h1>Estudiantes</h1><p>Consulta por nivel y paralelo</p></div></div>
       <div class="filtros">
-        <label>Carrera<select data-filtro="carrera" data-llenar="carreras"></select></label>
         <label>Nivel<select data-filtro="nivel" data-llenar="niveles"></select></label>
         <label>Paralelo<select data-filtro="paralelo" data-llenar="paralelos"></select></label>
         <button class="btn" type="button" id="restablecer"><i class="fa-solid fa-rotate-left"></i> Limpiar</button>
       </div>
       <div class="tarjeta"><div class="tabla-caja">
         <table class="tabla">
-          <thead><tr><th>Estudiante</th><th>Correo</th><th>Carrera</th><th>Nivel</th><th>Paralelo</th><th></th></tr></thead>
+          <thead><tr><th>Estudiante</th><th>Correo</th><th>Nivel</th><th>Paralelo</th><th></th></tr></thead>
           <tbody id="tablaEstudiantes"></tbody>
         </table>
-        <div class="vacio" id="sinEstudiantes" hidden><i class="fa-solid fa-user-graduate"></i>No hay estudiantes con esos filtros.</div>
+        <div class="vacio" id="sinEstudiantes" hidden><i class="fa-solid fa-user-graduate"></i><span id="textoSinEstudiantes">No hay estudiantes con esos filtros.</span></div>
       </div></div>
+      <div class="tarjeta" id="tarjetaVista" hidden>
+        <h3 class="tarjeta-titulo"><span><i class="fa-regular fa-calendar"></i> <span id="tituloVista">Horario</span></span></h3>
+        <div class="horario-caja" id="vistaHorario"></div>
+      </div>
     </main>
   </div>
 </div>
   <script src="/static/js/sesion.js" defer></script>
+  <script src="/static/js/portal.js" defer></script>
+  <script src="/static/js/estudiantes.js" defer></script>
 </body>
 </html>

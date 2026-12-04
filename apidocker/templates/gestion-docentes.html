@@ -47,13 +47,20 @@
       <div class="cabecera"><div><h1>Docentes</h1><p>Consulta y horario de cada docente</p></div></div>
       <div class="tarjeta"><div class="tabla-caja">
         <table class="tabla">
-          <thead><tr><th>Docente</th><th>Cédula</th><th>Correo</th><th>Especialidad</th><th>Asignaturas</th><th>Estado</th><th></th></tr></thead>
+          <thead><tr><th>Docente</th><th>Correo</th><th>Asignaturas habilitadas</th><th>Carga semanal</th><th></th></tr></thead>
           <tbody id="tablaDocentes"></tbody>
         </table>
+        <div class="vacio" id="sinDocentes" hidden><i class="fa-solid fa-user-tie"></i>Todavía no hay docentes registrados.</div>
       </div></div>
+      <div class="tarjeta" id="tarjetaVista" hidden>
+        <h3 class="tarjeta-titulo"><span><i class="fa-regular fa-calendar"></i> <span id="tituloVista">Horario</span></span></h3>
+        <div class="horario-caja" id="vistaHorario"></div>
+      </div>
     </main>
   </div>
 </div>
   <script src="/static/js/sesion.js" defer></script>
+  <script src="/static/js/portal.js" defer></script>
+  <script src="/static/js/docentes.js" defer></script>
 </body>
 </html>

@@ -45,17 +45,20 @@
     <main class="contenido">
       <div id="mensajes"></div>
       <section class="banner">
-        <div><h2>¡Hola, <span data-usuario-nombre-corto>…</span>!</h2><p>Período académico 2026-1</p></div>
+        <div><h2>¡Hola, <span data-usuario-nombre-corto>…</span>!</h2><p>Período académico <span data-periodo>…</span></p></div>
         <a class="chip-banner" href="/gestion-generar">Generar horarios</a>
       </section>
-      <section class="kpis"><div class="kpi"><div class="kpi-icono "><i class="fa-solid fa-user-tie"></i></div><div><strong data-kpi="docentes">0</strong><span>Docentes activos</span></div></div><div class="kpi"><div class="kpi-icono verde"><i class="fa-solid fa-user-graduate"></i></div><div><strong data-kpi="estudiantes">0</strong><span>Estudiantes</span></div></div><div class="kpi"><div class="kpi-icono ambar"><i class="fa-solid fa-door-open"></i></div><div><strong data-kpi="salones">0</strong><span>Salones disponibles</span></div></div><div class="kpi"><div class="kpi-icono "><i class="fa-solid fa-table-cells"></i></div><div><strong data-kpi="bloques">0</strong><span>Bloques de horario</span></div></div><div class="kpi"><div class="kpi-icono ambar"><i class="fa-solid fa-triangle-exclamation"></i></div><div><strong data-kpi="conflictos">0</strong><span>Conflictos detectados</span></div></div></section>
+      <section class="kpis"><div class="kpi"><div class="kpi-icono "><i class="fa-solid fa-user-tie"></i></div><div><strong data-kpi="docentes">0</strong><span>Docentes activos</span></div></div><div class="kpi"><div class="kpi-icono verde"><i class="fa-solid fa-user-graduate"></i></div><div><strong data-kpi="estudiantes">0</strong><span>Estudiantes</span></div></div><div class="kpi"><div class="kpi-icono ambar"><i class="fa-solid fa-door-open"></i></div><div><strong data-kpi="salones">0</strong><span>Salones disponibles</span></div></div><div class="kpi"><div class="kpi-icono "><i class="fa-solid fa-table-cells"></i></div><div><strong data-kpi="bloques">0</strong><span>Bloques de horario</span></div></div><div class="kpi"><div class="kpi-icono ambar"><i class="fa-solid fa-triangle-exclamation"></i></div><div><strong data-kpi="alertas">0</strong><span>Alertas</span></div></div></section>
       <div class="tarjeta">
-        <h3 class="tarjeta-titulo"><span><i class="fa-solid fa-triangle-exclamation"></i> Conflictos detectados</span></h3>
+        <h3 class="tarjeta-titulo"><span><i class="fa-solid fa-triangle-exclamation"></i> Alertas del período</span></h3>
+        <p class="suave" style="margin-bottom:10px">Los choques de docente, salón o paralelo no pueden ocurrir: el sistema los rechaza al asignar. Aquí se avisa de datos que faltan y de materias con horas incompletas.</p>
         <div id="listaConflictos"></div>
       </div>
     </main>
   </div>
 </div>
   <script src="/static/js/sesion.js" defer></script>
+  <script src="/static/js/portal.js" defer></script>
+  <script src="/static/js/panel.js" defer></script>
 </body>
 </html>
