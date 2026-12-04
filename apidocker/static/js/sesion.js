@@ -1,4 +1,3 @@
-// El botón debe tener el atributo data-salir.
 document.querySelectorAll("[data-salir]").forEach((boton) => {
   boton.addEventListener("click", async () => {
     boton.disabled = true;
