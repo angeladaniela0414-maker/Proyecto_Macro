@@ -1,9 +1,3 @@
-import pyodbc
-
-
-SERVIDOR = r".\SQLEXPRESS"
-BASE_DATOS = "BD_Gestion_Horario"
-
 def obtener_conexion():
     cadena_conexion = (
         "DRIVER={ODBC Driver 18 for SQL Server};"
