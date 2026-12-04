@@ -1,4 +1,3 @@
-/* Estructura del portal: menú lateral, barra superior y componentes */
 .app {
   display: flex;
   min-height: 100vh
@@ -205,7 +204,6 @@
   display: none
 }
 
-/* Encabezados de página */
 .cabecera {
   display: flex;
   justify-content: space-between;
@@ -231,7 +229,6 @@
   align-items: center
 }
 
-/* Banner y KPIs */
 .banner {
   background: linear-gradient(135deg, #E30613, #B30510);
   color: #fff;
@@ -456,7 +453,6 @@
   color: var(--peligro)
 }
 
-/* Botones */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -520,7 +516,6 @@
   display: inline
 }
 
-/* Formularios y filtros */
 .filtros {
   display: flex;
   gap: 12px;
@@ -587,7 +582,6 @@ input:focus {
   flex: 1
 }
 
-/* Tablas */
 .tabla-caja {
   overflow-x: auto
 }
@@ -622,7 +616,6 @@ table.tabla {
   background: var(--superficie-2)
 }
 
-/* Avisos */
 .alerta {
   border-radius: 12px;
   padding: 12px 16px;
@@ -682,7 +675,6 @@ table.tabla {
   color: #fff
 }
 
-/* Modales */
 .modal {
   position: fixed;
   inset: 0;
@@ -742,7 +734,6 @@ table.tabla {
   background: var(--superficie-2)
 }
 
-/* Salones libres */
 .lista-chips {
   display: flex;
   gap: 8px;
@@ -754,7 +745,6 @@ table.tabla {
   display: none
 }
 
-/* Adaptación a pantallas pequeñas */
 @media (max-width:1000px) {
   .dos-columnas {
     grid-template-columns: 1fr
@@ -806,7 +796,6 @@ table.tabla {
   }
 }
 
-/* Avisos y utilidades añadidas */
 .alerta-aviso {
   background: var(--aviso-sup);
   color: var(--aviso)
@@ -852,7 +841,6 @@ table.tabla {
   height: 16px
 }
 
-/* Logo ULEAM en todas las interfaces del portal */
 .marca-logo {
   width: 44px;
   height: 44px;
@@ -869,7 +857,6 @@ table.tabla {
   overflow: hidden;
 }
 
-/* Avatar superior derecho en todas las interfaces del portal */
 .perfil-chip .avatar {
   background-color: #FFFFFF;
   background-image: url('../img/usuario.png');
@@ -882,7 +869,6 @@ table.tabla {
   border: 1px solid #E5E5E5;
 }
 
-/* Estilo institucional ULEAM para todos los portales */
 body[data-rol] .tarjeta {
   border: 1px solid #E5E5E5;
   border-top: 3px solid #F5222D;
