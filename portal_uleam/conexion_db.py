@@ -26,9 +26,14 @@ def _cadena():
     return ";".join(partes)
 
 
+def conectar():
+    """Conexión nueva (sin autocommit): quien la usa decide commit o rollback."""
+    return pyodbc.connect(_cadena())
+
+
 def consultar(sql, params=()):
     """SELECT: devuelve una lista de diccionarios."""
-    con = pyodbc.connect(_cadena())
+    con = conectar()
     try:
         cur = con.cursor()
         cur.execute(sql, params)
@@ -41,7 +46,7 @@ def consultar(sql, params=()):
 @contextmanager
 def transaccion():
     """Entrega un cursor; hace commit al terminar o rollback si hay error."""
-    con = pyodbc.connect(_cadena())
+    con = conectar()
     try:
         yield con.cursor()
         con.commit()
