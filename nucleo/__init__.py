@@ -1,1 +1,1 @@
-"""Capa de infraestructura: implementaciones concretas (JSON, memoria)."""
+"""Capa de presentación: API web y consola."""
