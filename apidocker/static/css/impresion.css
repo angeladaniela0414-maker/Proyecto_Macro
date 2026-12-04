@@ -1,4 +1,3 @@
-/* Impresión de horarios en PDF */
 @media print {
   @page {
     size: A4 landscape;
