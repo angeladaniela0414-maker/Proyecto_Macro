@@ -1,4 +1,3 @@
-/* ---------- menú: [tabla en la base de datos, texto visible] ---------- */
 const MENU = [
   { grupo: 'Usuarios', items: [
     ['Estudiante', 'Estudiantes'],
@@ -19,7 +18,7 @@ const MENU = [
     ['SolicitudClave', 'Solicitudes de clave'] ] }
 ];
 
-/* Campos de texto/número con valores fijos (el primero es el predeterminado) */
+
 const FIJAS = {
   'Horario.dia': [[1, 'Lunes'], [2, 'Martes'], [3, 'Miércoles'], [4, 'Jueves'], [5, 'Viernes']],
   'Docente.estado': [[1, 'Activo'], [0, 'Inactivo']],
@@ -62,7 +61,7 @@ async function api(url, metodo = 'GET', cuerpo) {
   return datos;
 }
 
-/* ---------- menú lateral ---------- */
+
 function construirMenu() {
   $('#listaMenu').innerHTML = MENU.map(g => `
     <div class="grupo">${g.grupo}</div>
@@ -79,7 +78,7 @@ $('#listaMenu').addEventListener('click', (e) => {
 $('#btnMenu').addEventListener('click', () => document.body.classList.toggle('menu-abierto'));
 $('#velo').addEventListener('click', () => document.body.classList.remove('menu-abierto'));
 
-/* ---------- listado ---------- */
+
 async function abrirTabla(tabla, titulo) {
   estado.tabla = tabla;
   estado.titulo = titulo;
@@ -142,7 +141,7 @@ $('#cuerpo').addEventListener('click', async (e) => {
   }
 });
 
-/* ---------- formulario crear / editar ---------- */
+
 function selectHtml(id, c, opciones, valor, vacio) {
   const marcado = valor === null || valor === undefined ? '' : (typeof valor === 'boolean' ? (valor ? '1' : '0') : String(valor));
   return `<select id="${id}" ${c.obligatorio ? 'required' : ''}>
@@ -210,7 +209,7 @@ $('#formDlg').addEventListener('submit', async (e) => {
   }
 });
 
-/* ---------- mensajes ---------- */
+
 let temporizador;
 function aviso(texto, malo = false) {
   const m = $('#mensaje');
